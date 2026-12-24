@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#081833">
   <title>Merry Christmas · Gửi Di</title>
   <link rel="preload" href="fonts/CormorantGaramond_400Regular_Italic.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=di2">
-  <script src="winter.js?v=di2" defer></script>
-  <script src="script.js?v=di2" defer></script>
+  <link rel="stylesheet" href="style.css?v=di3">
+  <script src="winter.js?v=di3" defer></script>
+  <script src="script.js?v=di3" defer></script>
 </head>
 <body>
   <main>
@@ -104,12 +104,20 @@
           <p class="ending">Merry Christmas, Di ❤️</p>
         </section>
         <section id="wish" hidden>
+          <div class="snapshots">
+            <button class="photo" aria-haspopup="dialog" aria-label="Xem ảnh Di, tấm thứ nhất">
+              <img src="photos/di-1.jpg" width="1079" height="1909" alt="Di mỉm cười, tóc buông qua má">
+            </button>
+            <button class="photo" aria-haspopup="dialog" aria-label="Xem ảnh Di, tấm thứ hai">
+              <img src="photos/di-2.jpg" width="885" height="913" alt="Di nháy mắt">
+            </button>
           <svg class="wish-star" viewBox="0 0 120 88" aria-hidden="true">
             <path d="M60 7L69 30L96 31L75 48L82 75L60 60L38 75L45 48L24 31L51 30Z" fill="url(#rim)" stroke="#d78439" stroke-width="2" stroke-linejoin="round"/>
             <path d="M60 16L60 41L32 34L54 33Z" fill="#fff4c8"/>
             <path d="M45 46L60 41L42 68Z M61 41L87 33L72 47L78 68Z" fill="#efac53"/>
             <path d="M21 6Q22 16 29 16Q22 17 21 26Q20 17 13 16Q20 16 21 6M101 51Q102 64 111 64Q102 65 101 77Q100 65 91 64Q100 64 101 51" fill="#d69848"/>
           </svg>
+          </div>
           <h2 id="wish-title" tabindex="-1">Huy còn một điều ước Giáng sinh nữa.</h2>
           <p>Là Giáng sinh năm sau Huy được đi chơi cùng Di.</p>
           <p>Không biết Di có chịu không ta :)))</p>
@@ -120,6 +128,15 @@
           <span>À mà còn cái này nữa…</span>
         </button>
       </article>
+    </dialog>
+    <dialog id="viewer" aria-label="Ảnh của Di">
+      <button id="hide-photo" aria-label="Đóng ảnh">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg>
+      </button>
+      <button id="switch-photo" aria-label="Chuyển ảnh">
+        <span class="frame"><img alt=""></span>
+        <span id="photo-index" aria-live="polite"></span>
+      </button>
     </dialog>
   </main>
 </body>

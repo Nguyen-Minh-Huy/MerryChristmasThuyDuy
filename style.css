@@ -108,3 +108,62 @@ dialog[open] footer path{stroke-dasharray:120;animation:trace 1.4s .45s both eas
   #close{top:6px;right:8px}
   #more{font-size:.95rem}
 }
+
+/* Hai khung ảnh nhỏ được đặt lên tờ thư khi Di mở điều ước. */
+.snapshots{
+  position:relative;display:flex;justify-content:center;
+  margin:clamp(19px,3.6vh,32px) auto 28px;
+  width:min(98%,41svh,360px);
+}
+.photo{
+  width:48%;background:#fffdf6;box-shadow:0 1px 2px #7d513445,0 7px 16px #622d213b;
+  padding:clamp(5px,1.6vw,8px);padding-bottom:clamp(13px,4vw,22px);
+  border-radius:2px;position:relative;transform:rotate(var(--tilt));
+  animation:lay-photo .59s cubic-bezier(.15,.9,.28,1.16) backwards;transition:scale .22s;
+}
+.photo:first-child{--tilt:-8deg}
+.photo:nth-child(2){--tilt:7deg;margin-left:-2%;top:6px;animation-delay:.12s}
+.photo:focus-visible,.photo:hover{scale:1.04;z-index:1}
+.photo::before{
+  content:"";position:absolute;top:-6px;left:29%;width:42%;height:13%;
+  background:repeating-linear-gradient(45deg,#fffbdb88 0 5px,#efc27788 5px 10px);
+  transform:rotate(-3deg);border-inline:1px dashed #eeb55b99;
+}
+.photo:nth-child(2)::before{transform:rotate(6deg)}
+.photo img,.frame img{
+  display:block;width:100%;height:auto;aspect-ratio:1.15;
+  object-fit:cover;object-position:center 40%;
+}
+.photo:nth-child(2) img,.wink .frame img{object-position:center 14%}
+.snapshots .wish-star{
+  position:absolute;z-index:2;width:21%;bottom:-11%;left:39.5%;margin:0;
+  pointer-events:none;
+}
+@keyframes lay-photo{from{transform:translateY(-15px) rotate(0) scale(.78);opacity:0}}
+#wish h2{margin:.45em 0 .53em}
+#wish p{margin:.6em 0}
+#viewer{
+  background:transparent;border:none;box-shadow:none;overflow:visible;
+  width:max-content;max-width:100%;max-height:none;padding:0;
+}
+#viewer::backdrop{background:#041022dc;backdrop-filter:blur(7px)}
+#hide-photo{
+  position:absolute;right:0;top:-49px;color:white;display:grid;place-items:center;
+  width:44px;height:44px;border-radius:50%;background:#ffffff20;
+}
+#switch-photo{display:grid;justify-items:center;color:#fff5d7;gap:14px}
+.frame{
+  display:block;width:min(87vw,39svh,450px);padding:7px;
+  background:#fffaf0;box-shadow:0 12px 44px #04112fb3;border-radius:3px;
+}
+#viewer:not(.wink) .frame img{aspect-ratio:1079/1909;object-fit:contain}
+#viewer.wink .frame{width:min(87vw,75svh,480px)}
+#photo-index{font:500 .94rem/1.5 system-ui,sans-serif}
+@media(max-height:650px){
+  .snapshots{width:min(93%,38svh);margin:14px auto 20px}
+  #wish h2{font-size:1.85rem}
+  #wish p{font-size:1rem}
+  #wish{padding-bottom:2px}
+  .frame{width:min(83vw,33svh)}
+  #viewer.wink .frame{width:min(83vw,62svh)}
+}

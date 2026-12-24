@@ -1,11 +1,41 @@
 (() => {
   const openButton = document.querySelector('#open');
-  const letter = document.querySelector('dialog');
+  const letter = document.querySelector('dialog[aria-labelledby]');
   const closeButton = document.querySelector('#close');
   const more = document.querySelector('#more');
   const note = document.querySelector('#note');
   const wish = document.querySelector('#wish');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const gallery = document.querySelector('#viewer');
+  const photos = [...document.querySelectorAll('.photo')];
+  const largePhoto = gallery.querySelector('img');
+  let currentPhoto = 0;
+
+  function viewPhoto(index) {
+    currentPhoto = (index + photos.length) % photos.length;
+    const photo = photos[currentPhoto].querySelector('img');
+    largePhoto.src = photo.src;
+    largePhoto.alt = photo.alt;
+    gallery.classList.toggle('wink', currentPhoto === 1);
+    document.querySelector('#photo-index').textContent =
+      (currentPhoto + 1) + ' / ' + photos.length + '  ·  Chạm để đổi ảnh';
+  }
+  photos.forEach((button, index) => button.addEventListener('click', () => {
+    viewPhoto(index);
+    gallery.showModal();
+  }));
+  document.querySelector('#switch-photo').addEventListener('click', () => viewPhoto(currentPhoto + 1));
+  document.querySelector('#hide-photo').addEventListener('click', () => gallery.close());
+  gallery.addEventListener('click', event => {
+    if (event.target === gallery) gallery.close();
+  });
+  gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      viewPhoto(currentPhoto + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
 
   function burst(surface, x, y, count, hearts = false) {
     if (reduced.matches || !Element.prototype.animate) return;
