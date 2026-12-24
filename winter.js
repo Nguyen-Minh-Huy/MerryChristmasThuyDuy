@@ -5,6 +5,7 @@
   const ctx = scene.getContext('2d'), fx = weather.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let w, h, seed, flakes, stars, frame, last = 0;
+  const lights = [];
   const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   function dot(x,y,r,color,c=ctx) {
     c.fillStyle=color; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill();
@@ -36,9 +37,34 @@
     }
     c.closePath(); c.fillStyle='#ffe7a3'; c.fill(); c.restore();
   }
+  // Vẽ các dải cực quang một lần mỗi khi kích thước màn hình thay đổi.
+  function aurora(){
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    for (let j=0; j<2; j++){
+      for(let x=0; x<w; x+=2){
+        const u=x/w;
+        const bottom=h*(.39 + j*.09 + .095*Math.cos(5*u+j) + .029*Math.sin(13*u+j*2));
+        const depth=h*(.20+.065*Math.sin(u*10+j)+.024*Math.cos(u*35));
+        const strength=(.22+.78*Math.pow(Math.abs(2*u-1),1.5))*(.93+.07*Math.cos(x*.4));
+        ctx.globalAlpha=strength;
+        ctx.fillStyle=gradient(bottom-depth,bottom+depth*.24,
+          j ? ['#609dff00','#6371ff0d','#8179ff19','#9c8aff25','#7376ff00']
+            : ['#48e4db00','#44ded615','#60eacf38','#56edde56','#49d9da00']);
+        ctx.fillRect(x,bottom-depth,2,depth*1.24);
+      }
+    }
+    ctx.restore();
+  }
+  function rememberLight(x,y,r){
+    const m = ctx.getTransform();
+    lights.push([(x*m.a+y*m.c+m.e)/ratio,(x*m.b+y*m.d+m.f)/ratio,r*Math.abs(m.a)/ratio,lights.length*2.39]);
+  }
+  let ratio = 1;
   function sky(){
     ctx.fillStyle=gradient(0,h,['#07132f','#0e2a52','#205281','#78a7c6','#f1bcb0']);
     ctx.fillRect(0,0,w,h);
+    aurora();
     const small=w<620;
     for(let i=0;i<w*h/2700;i++){
       dot(w*rand(),rand()*h*.81,.34+rand()*.85,'rgba(255,251,216,'+(.32+rand()*.6)+')');
@@ -73,13 +99,13 @@
         line('M-46 51Q-4 68 43 43','#d99546',1);
         for(let j=0;j<5+k;j++){
           const p=(j+.5)/(5+k), u=-46+89*p, v=51+34*p-42*p*p;
-          glow(u,v,10,'#ffac39ba'); dot(u,v,2.1,'#fff7ac');
+          rememberLight(u,v,6);glow(u,v,10,'#ffac39ba'); dot(u,v,2.1,'#fff7ac');
           if((j+k)%3===0)dot(u+2,v+4,2.8,'#fa4b48');
         }
       }
       ctx.restore();
     }
-    if(lit){glow(0,-201,29,'#ffbb4ca1');star(0,-201,13,5)}
+    if(lit){rememberLight(0,-201,24);glow(0,-201,29,'#ffbb4ca1');star(0,-201,13,5)}
     ctx.restore();
   }
   function windowLight(x,y,width,height){
@@ -135,11 +161,40 @@
     hill(h*.97,u=>size*.04*Math.sin(u*6-1),gradient(h*.92,h,['#f4faff','#bedbf2']));
     for (const [u,s] of [[.03,.225],[.10,.122],[.92,.136],[.988,.25]])pine(w*u,h*1.026,size*s);
   }
+  function shootingStar(time){
+    const cycle = Math.floor(time/6500);
+    const progress = ((time%6500)-750)/1380;
+    if(progress < 0 || progress > 1) return;
+    const start = cycle%2 ? .52 : .99;
+    const distance = Math.min(w*.52,h*.65);
+    const x = w*start - distance*progress;
+    const y = h*(cycle%2 ? .02 : .035) + distance*progress*.48;
+    const length = distance*.32;
+    fx.save();
+    fx.translate(x,y);
+    fx.rotate(-.448);
+    fx.globalAlpha=Math.sin(Math.PI*progress);
+    const trail=fx.createLinearGradient(0,0,length,0);
+    trail.addColorStop(0,'#fff3b9'); trail.addColorStop(1,'#ffeab000');
+    fx.fillStyle=trail; fx.beginPath();
+    fx.moveTo(0,-1.25);fx.lineTo(length,0);fx.lineTo(0,1.25);fx.fill();
+    glow(0,0,13,'#ffd07f99',fx); star(0,0,5,4,fx);
+    fx.restore();
+  }
   function animate(time){
     if(!reduced.matches)frame=requestAnimationFrame(animate);
     if(time-last<30&&time>0)return;
     last=time;
     fx.clearRect(0,0,w,h);
+    if(!reduced.matches){
+      shootingStar(time);
+      for(const [x,y,r,phase] of lights){
+        const strength=(1+Math.sin(.0028*time+phase))*.5;
+        fx.globalAlpha=strength;
+        glow(x,y,r*(.9+strength),'#ffe580ed',fx);
+        if(strength>.85) star(x,y,r*.68,4,fx);
+      }
+    }
     for(const [x,y,r,phase] of stars){
       fx.globalAlpha=.8+.2*Math.sin(time*.002+phase);
       star(x,y,r*(.85+.18*Math.cos(time*.0017+phase)),4,fx);
@@ -153,7 +208,8 @@
   function draw(){
     cancelAnimationFrame(frame);
     w=scene.clientWidth; h=scene.clientHeight;seed=1224;
-    const ratio=Math.min(devicePixelRatio||1,2);
+    lights.length=0;
+    ratio=Math.min(devicePixelRatio||1,2);
     for(const c of [scene,weather]){
       c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);
       c.getContext('2d').scale(ratio,ratio);

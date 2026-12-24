@@ -16,23 +16,23 @@ button:focus-visible{outline:3px solid #efb457;outline-offset:6px}
 #open{display:grid;justify-items:center;gap:calc(3.1 * var(--unit));border-radius:30px}
 .present{width:calc(46 * var(--unit));animation:float 4.5s ease-in-out infinite;filter:drop-shadow(2px 18px 15px #04153066)}
 .present>svg{display:block;width:100%;overflow:visible;transition:transform .32s}
-.flap{transform-origin:190px 54px;transition:transform .48s ease-in}
-.opening .flap{transform:perspective(500px) rotateX(165deg)}
+.flap{transform-origin:190px 54px;transition:transform .4s ease-in-out}
+.opening .flap{transform:perspective(600px) rotateX(176deg);animation:lid .45s both}
 .cta{display:flex;align-items:center;justify-content:center;gap:.7em;padding:.84em 2.05em;border-radius:99px;color:#822032;font:600 1.06rem system-ui,sans-serif;background:linear-gradient(160deg,#fff9e9,#ffe7b0);border:1px solid #ffedbb;box-shadow:0 4px 0 #ca975a,0 9px 25px #05163766,0 0 26px #ffcb6626;transition:transform .2s}
 @media(hover:hover){#open:hover .present>svg{transform:scale(1.04) rotate(3deg)}#open:hover .cta{transform:translateY(-3px)}}
 #open:active .cta{transform:translateY(2px)}
 @keyframes float{50%{transform:translateY(-8px) rotate(1deg)}}
-dialog{width:min(92vw,490px);max-width:none;max-height:90vh;max-height:90dvh;padding:9px;background:#fff6df;border:0;border-radius:8px;color:#442e2c;box-shadow:0 18px 75px #010c22a8;overscroll-behavior:contain}
+dialog{width:min(92vw,490px);max-width:none;max-height:90vh;max-height:94dvh;padding:9px;background:#fff6df;border:0;border-radius:8px;color:#442e2c;box-shadow:0 18px 75px #010c22a8;overscroll-behavior:contain}
 dialog[open]{animation:unfold .48s cubic-bezier(.2,.8,.25,1) both}
-dialog::backdrop{background:#03142d99;backdrop-filter:blur(5px)}
+dialog::backdrop{background:#03142d80;backdrop-filter:blur(3px);animation:dim .38s both}
 @keyframes unfold{from{opacity:0;transform:translateY(65px) scale(.7) rotate(-6deg)}}
-article{padding:1.7rem clamp(18px,6vw,38px) 1rem;border:1px solid #cfad74;border-radius:3px;background:radial-gradient(ellipse at 50% 40%,#fffcf3,transparent)}
+article{padding:1.5rem clamp(18px,5vw,36px) 1.35rem;border:1px solid #cfad74;border-radius:3px;background:radial-gradient(ellipse at 50% 40%,#fffcf3,transparent)}
 #close{position:absolute;top:13px;right:13px;display:grid;place-items:center;width:44px;height:44px;color:#8e2937;border-radius:50%}
 #close:hover{background:#eddbb8}
 .date{color:#895732;font-size:.77rem;letter-spacing:.23em}
-h2{font:normal 2.8rem/1 Christmas,Georgia,serif;letter-spacing:-.025em;color:#9e2433;margin:1.25rem 0 .8rem}
-p{font-size:clamp(1rem,2.05vh,1.1rem);line-height:1.65;margin:.8em 0}
-footer{text-align:right;font:2.55rem Signature,cursive;color:#a62334;transform:rotate(-5deg);margin:.12em .2em .32em 0}
+h2{font:normal 2.8rem/1 Christmas,Georgia,serif;letter-spacing:-.025em;color:#9e2433;margin:1rem 0 .6rem}
+p{font-size:clamp(1rem,2.05vh,1.1rem);line-height:1.55;margin:.7em 0}
+footer{text-align:right;font:2.55rem Signature,cursive;color:#a62334;transform:rotate(-5deg);margin:-.22em .2em .45em 0}
 @media(max-width:550px) and (min-height:620px){.greeting{padding-bottom:15svh}#open{gap:3.8svh}h1{margin:2.6svh 0 3svh}}
 @media(max-height:530px) and (orientation:landscape){
  .greeting{grid-template-columns:1fr 1fr;column-gap:6vw;padding:28px 0 12svh;--unit:min(1.6svh,.86vw)}
@@ -52,4 +52,59 @@ footer{text-align:right;font:2.55rem Signature,cursive;color:#a62334;transform:r
   p{line-height:1.45;margin:.65em 0}
   footer{font-size:2rem}
   dialog{max-height:95dvh;width:95vw}
+}
+
+/* Lá thư trượt lên sau khi nắp phong bì mở. */
+.insert{opacity:0;transform:translateY(0)}
+.opening .insert{animation:slide-up .48s .35s both cubic-bezier(.15,.68,.24,1)}
+.opening .cta{opacity:0;transition:opacity .22s}
+.opening .present{animation-play-state:paused}
+.opening .present>svg{transform:translateY(9%) rotate(6deg)}
+@keyframes slide-up{
+  0%{opacity:0}
+  10%{opacity:1}
+  100%{opacity:1;transform:translateY(-100px)}
+}
+@keyframes lid{0%,80%{opacity:1}100%{opacity:0}}
+@keyframes dim{from{opacity:0}}
+@keyframes written{from{opacity:0;transform:translateY(8px)}}
+@keyframes shine{0%,100%{filter:drop-shadow(0 0 3px #ffae3580);transform:rotate(-5deg)}50%{filter:drop-shadow(0 0 12px #ffbe55);transform:rotate(5deg) scale(1.08)}}
+@keyframes trace{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+@keyframes sheen{0%,60%{left:-75%}95%,100%{left:125%}}
+.spark{position:absolute;z-index:5;pointer-events:none;line-height:1;color:#ffe6a3;text-shadow:0 0 6px #ffaf50;user-select:none}
+.spark.heart{color:#fa6474;text-shadow:0 0 6px #ff7888}
+dialog .spark:not(.heart){color:#d99a31}
+dialog{overflow-x:hidden;overflow-y:auto}
+.sprig{position:absolute;top:14px;left:17px;width:56px;transform:rotate(-28deg);pointer-events:none}
+h2:focus{outline:0}
+.ending{color:#9e2433;font-style:italic}
+dialog[open] section:not([hidden]){animation:written .42s ease-out both}
+dialog[open] footer path{stroke-dasharray:120;animation:trace 1.4s .45s both ease-out}
+#wish{text-align:center;padding:6px 0 12px}
+#wish h2{font-size:clamp(2rem,7.4vw,2.5rem);line-height:1.06;text-wrap:balance;margin:.5em 0 .7em}
+#wish p{font-size:1.1rem;text-wrap:balance}
+.wish-star{display:block;width:100px;margin:14px auto;animation:shine 3s ease-in-out infinite}
+#more{margin:0 auto;display:flex;align-items:center;justify-content:center;gap:9px;color:#fff4d7;background:linear-gradient(#b73244,#992235);border:1px solid #87243a;border-radius:30px;min-height:46px;padding:10px 20px;font:600 1rem system-ui,sans-serif;box-shadow:0 3px 0 #681829,0 5px 10px #96304627;transition:transform .2s}
+#more[aria-expanded=true] svg{display:none}
+#more,.cta{position:relative;overflow:hidden}
+#more::after,.cta::after{content:"";position:absolute;left:-75%;top:-30%;width:45%;height:170%;transform:skewX(-23deg);background:linear-gradient(90deg,transparent,#ffffff50,transparent);animation:sheen 4.8s infinite;pointer-events:none}
+#more:active{transform:translateY(2px)}
+#more svg{flex:none}
+@media(max-width:550px){
+  dialog{width:min(94vw,460px);padding:7px}
+  article{padding:1.35rem 1rem 1.15rem}
+  .sprig{width:47px;top:13px;left:15px}
+  h2{font-size:2.45rem;margin:.86rem 0 .55rem}
+  p{font-size:1rem;line-height:1.52;margin:.68em 0}
+  footer{font-size:2.2rem}
+  #more{padding:10px 15px}
+}
+@media(max-height:730px) and (orientation:portrait){
+  article{padding:.95rem .8rem 1rem}
+  h2{margin:.65rem 0 .45rem;font-size:2.15rem}
+  p{line-height:1.42;margin:.56em 0}
+  .sprig{width:39px}
+  footer{font-size:1.95rem}
+  #close{top:6px;right:8px}
+  #more{font-size:.95rem}
 }

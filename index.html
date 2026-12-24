@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#081833">
-  <title>Merry Christmas · Gửi em</title>
+  <title>Merry Christmas · Gửi Di</title>
   <link rel="preload" href="fonts/CormorantGaramond_400Regular_Italic.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="winter.js" defer></script>
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=di2">
+  <script src="winter.js?v=di2" defer></script>
+  <script src="script.js?v=di2" defer></script>
 </head>
 <body>
   <main>
     <canvas id="village" aria-hidden="true"></canvas>
     <canvas id="snow" aria-hidden="true"></canvas>
-    <section class="greeting" aria-label="Thiệp Giáng sinh">
-      <div class="dedication">Gửi em</div>
+    <section class="greeting" aria-label="Thiệp Giáng sinh Huy gửi Di">
+      <div class="dedication">Gửi Di</div>
       <h1 lang="en"><span>Merry</span>Christmas</h1>
       <button id="open" aria-label="Mở thư" aria-haspopup="dialog">
         <span class="present">
@@ -57,6 +57,13 @@
               <use href="#bough" transform="translate(132 114) rotate(8) scale(.98)"/>
               <use href="#bough" transform="translate(242 116) scale(-1.06 1.06) rotate(-6)"/>
               <rect x="36" y="54" width="308" height="188" rx="9" fill="url(#paper)" stroke="#ff9b7a" stroke-width="1.4"/>
+              <g class="insert">
+                <rect x="49" y="60" width="282" height="158" rx="6" fill="#fff5da"/>
+                <rect x="56" y="67" width="268" height="144" rx="4" stroke="#d39a56" fill="none"/>
+                <text x="190" y="116" text-anchor="middle" fill="#a02c3b" font-size="40" font-family="Signature,cursive">Di</text>
+                <path d="M190 148C166 129 182 120 190 132C198 120 214 129 190 148Z" fill="#c22b3c"/>
+              </g>
+              <path d="M37 63L188 165L343 63V233H37Z" fill="url(#paper)"/>
               <path d="M38 238L179 115Q190 105 201 115L342 238" fill="#921024" opacity=".48"/>
               <path d="M37 235L179 122Q190 112 201 122L343 235Q343 242 334 242H46Q37 242 37 235" fill="url(#front)"/>
               <rect x="45" y="63" width="290" height="170" rx="4" fill="none" stroke="#ffd38c" stroke-width="1.2" stroke-dasharray="6 5"/>
@@ -87,12 +94,31 @@
     <dialog aria-labelledby="salutation">
       <article>
         <button id="close" aria-label="Đóng thư"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <svg class="sprig" viewBox="-48 -53 98 70" aria-hidden="true"><use href="#holly"/></svg>
         <div class="date">24 · 12 · 2026</div>
-        <h2 id="salutation">Gửi em,</h2>
-        <p>Anh định nhắn em một câu “Giáng sinh vui vẻ” thôi. Rồi anh nghĩ, nếu có thể làm tuyết rơi trên màn hình của em thì sao nhỉ?</p>
-        <p>Chúc em một mùa Giáng sinh thật ấm áp. Mong em luôn có người để kể những chuyện vụn vặt trong ngày, có người nhớ món em thích và có thật nhiều lý do để cười.</p>
-        <p>Còn anh, anh có một điều ước nhỏ. Lần tới đi ngắm đèn Giáng sinh, anh muốn đi cùng em.</p>
+        <section id="note">
+          <h2 id="salutation" tabindex="-1">Di ơiii,</h2>
+          <p>Huy ngồi làm cái này thì được mà tới lúc ngồi nghĩ coi viết gì cho Di thì Huy lại bí :)))</p>
+          <p>Thôi thì chúc Di một mùa Giáng sinh thật an lành nha ^^ Mong là từ giờ Di sẽ gặp được nhiều chuyện vui hơn, bớt suy nghĩ lung tung lại một xíu. Còn nửa cái mạng mà Di đã mất thì để sau này Huy đền lại cho Di nha :)) ^^</p>
+          <p>Huy cũng không biết Di có thích mấy cái như này không nữa. Nhưng mà nếu Di mở cái này lên mà có cười một cái thì coi như Huy thành công rồi hehe.</p>
+          <p class="ending">Merry Christmas, Di ❤️</p>
+        </section>
+        <section id="wish" hidden>
+          <svg class="wish-star" viewBox="0 0 120 88" aria-hidden="true">
+            <path d="M60 7L69 30L96 31L75 48L82 75L60 60L38 75L45 48L24 31L51 30Z" fill="url(#rim)" stroke="#d78439" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M60 16L60 41L32 34L54 33Z" fill="#fff4c8"/>
+            <path d="M45 46L60 41L42 68Z M61 41L87 33L72 47L78 68Z" fill="#efac53"/>
+            <path d="M21 6Q22 16 29 16Q22 17 21 26Q20 17 13 16Q20 16 21 6M101 51Q102 64 111 64Q102 65 101 77Q100 65 91 64Q100 64 101 51" fill="#d69848"/>
+          </svg>
+          <h2 id="wish-title" tabindex="-1">Huy còn một điều ước Giáng sinh nữa.</h2>
+          <p>Là Giáng sinh năm sau Huy được đi chơi cùng Di.</p>
+          <p>Không biết Di có chịu không ta :)))</p>
+        </section>
         <footer>Huy <svg aria-hidden="true" viewBox="0 0 32 30" width="25" height="24"><path d="M16 26C-10 8 7-4 15 9C22-6 43 4 16 26Z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></footer>
+        <button id="more" aria-controls="wish" aria-expanded="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C0 8 6-5 12 7C18-5 24 8 12 7Z"/></svg>
+          <span>À mà còn cái này nữa…</span>
+        </button>
       </article>
     </dialog>
   </main>
